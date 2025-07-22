@@ -42,8 +42,30 @@ const documentSchema = new mongoose.Schema({
   categoryIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Category' }],
   commentIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Comment' }],
   attachmentPaths: [String],
+  isPublished: { type: Boolean, default: false },
+  publishedAt: { type: Date },
+  viewCount: { type: Number, default: 0 },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
+});
+
+// Add indexes for efficient queries
+documentSchema.index({ userId: 1 });
+documentSchema.index({ title: 'text', description: 'text', tags: 'text' });
+documentSchema.index({ createdAt: -1 });
+documentSchema.index({ updatedAt: -1 });
+documentSchema.index({ isPublished: 1, publishedAt: -1 });
+documentSchema.index({ tags: 1 });
+documentSchema.index({ categoryIds: 1 });
+
+// Compound indexes for common queries
+documentSchema.index({ userId: 1, isPublished: 1, updatedAt: -1 });
+documentSchema.index({ userId: 1, createdAt: -1 });
+
+// Update the updatedAt field on save
+documentSchema.pre('save', function(next) {
+  this.updatedAt = new Date();
+  next();
 });
 
 export default mongoose.model('Document', documentSchema);
@@ -72,7 +94,24 @@ const versionSchema = new mongoose.Schema({
   markdown: { type: String, required: true },
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   reason: { type: String },
+  wordCount: { type: Number },
+  charCount: { type: Number },
+  isMinor: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now }
+});
+
+// Add indexes for version queries
+versionSchema.index({ documentId: 1, createdAt: -1 });
+versionSchema.index({ createdBy: 1 });
+versionSchema.index({ createdAt: -1 });
+
+// Pre-save middleware to calculate word and character counts
+versionSchema.pre('save', function(next) {
+  if (this.markdown) {
+    this.charCount = this.markdown.length;
+    this.wordCount = this.markdown.split(/\s+/).filter(word => word.length > 0).length;
+  }
+  next();
 });
 
 export default mongoose.model('Version', versionSchema);
@@ -104,6 +143,19 @@ const categorySchema = new mongoose.Schema({
   path: [{ type: String }],
   depth: { type: Number, default: 0 }
 });
+
+// Add indexes for category queries
+categorySchema.index({ slug: 1 }, { unique: true });
+categorySchema.index({ parentId: 1 });
+categorySchema.index({ depth: 1 });
+categorySchema.index({ path: 1 });
+
+// Virtual for full path string
+categorySchema.virtual('fullPath').get(function() {
+  return this.path.join('/');
+});
+
+export default mongoose.model('Category', categorySchema);
 ```
 ## 💬 Comment Collection
 
@@ -122,7 +174,7 @@ const categorySchema = new mongoose.Schema({
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const commentSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -132,6 +184,8 @@ const commentSchema = new mongoose.Schema({
   location: { type: String },
   createdAt: { type: Date, default: Date.now }
 });
+
+export default mongoose.model('Comment', commentSchema);
 ```
 ## 📎 Attachment Collection
 
@@ -152,7 +206,7 @@ const commentSchema = new mongoose.Schema({
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const attachmentSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -164,6 +218,13 @@ const attachmentSchema = new mongoose.Schema({
   size: { type: Number },
   createdAt: { type: Date, default: Date.now }
 });
+
+// Add indexes for better query performance
+attachmentSchema.index({ documentId: 1 });
+attachmentSchema.index({ uploadedBy: 1 });
+attachmentSchema.index({ createdAt: -1 });
+
+export default mongoose.model('Attachment', attachmentSchema);
 ```
 ## 👤 User Collection
 
@@ -183,7 +244,7 @@ const attachmentSchema = new mongoose.Schema({
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
   firebaseUid: { type: String, required: true, unique: true },
@@ -194,6 +255,25 @@ const userSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
   lastLogin: { type: Date }
 });
+
+// Add indexes for authentication and queries
+userSchema.index({ firebaseUid: 1 }, { unique: true });
+userSchema.index({ email: 1 }, { unique: true });
+userSchema.index({ role: 1 });
+userSchema.index({ createdAt: 1 });
+
+// Virtual for user's full profile
+userSchema.virtual('profile').get(function() {
+  return {
+    id: this._id,
+    displayName: this.displayName,
+    email: this.email,
+    role: this.role,
+    profileImage: this.profileImage
+  };
+});
+
+export default mongoose.model('User', userSchema);
 ```
 ## 📋 Log Collection
 
@@ -212,7 +292,7 @@ const userSchema = new mongoose.Schema({
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const logSchema = new mongoose.Schema({
   level: { type: String, enum: ['info', 'warn', 'error', 'debug'], required: true },
@@ -222,6 +302,17 @@ const logSchema = new mongoose.Schema({
   meta: { type: mongoose.Schema.Types.Mixed },
   timestamp: { type: Date, default: Date.now }
 });
+
+// Add indexes for log queries and cleanup
+logSchema.index({ level: 1 });
+logSchema.index({ timestamp: 1 });
+logSchema.index({ context: 1 });
+logSchema.index({ userId: 1 });
+
+// TTL index to automatically delete old logs (30 days)
+logSchema.index({ timestamp: 1 }, { expireAfterSeconds: 30 * 24 * 60 * 60 });
+
+export default mongoose.model('Log', logSchema);
 ```
 
 ## 🧠 AI Suggestion Collection
@@ -243,7 +334,7 @@ const logSchema = new mongoose.Schema({
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const aiSuggestionSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -255,6 +346,16 @@ const aiSuggestionSchema = new mongoose.Schema({
   createdBy: { type: String, enum: ['system', 'user'], default: 'system' },
   createdAt: { type: Date, default: Date.now }
 });
+
+// Add indexes for efficient queries
+aiSuggestionSchema.index({ documentId: 1 });
+aiSuggestionSchema.index({ type: 1 });
+aiSuggestionSchema.index({ createdAt: -1 });
+
+// Compound index for document-specific suggestions
+aiSuggestionSchema.index({ documentId: 1, type: 1, createdAt: -1 });
+
+export default mongoose.model('AiSuggestion', aiSuggestionSchema);
 ```
 ## 🧑‍🤝‍🧑 Access Control Collection
 
@@ -274,7 +375,7 @@ Used to manage shared document access between users. Each entry defines the leve
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const accessControlSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -283,6 +384,13 @@ const accessControlSchema = new mongoose.Schema({
   grantedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   createdAt: { type: Date, default: Date.now }
 });
+
+// Compound unique index to prevent duplicate permissions
+accessControlSchema.index({ documentId: 1, userId: 1 }, { unique: true });
+accessControlSchema.index({ userId: 1 });
+accessControlSchema.index({ grantedBy: 1 });
+
+export default mongoose.model('AccessControl', accessControlSchema);
 ```
 ## ⭐ Favorite Collection
 
@@ -300,11 +408,185 @@ Tracks documents that users have marked as favorites for quick access or bookmar
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const favoriteSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
   createdAt: { type: Date, default: Date.now }
 });
+
+// Compound unique index to prevent duplicate favorites
+favoriteSchema.index({ userId: 1, documentId: 1 }, { unique: true });
+favoriteSchema.index({ userId: 1, createdAt: -1 });
+favoriteSchema.index({ documentId: 1 });
+
+export default mongoose.model('Favorite', favoriteSchema);
+```
+
+## 🗝️ Session Collection
+
+Used for managing user sessions and authentication tokens.
+
+### Fields
+
+| Field Name   | Description                              | Type       |
+|--------------|------------------------------------------|------------|
+| _id          | Unique session ID                        | ObjectId   |
+| sessionId    | Session identifier token                 | String     |
+| userId       | Reference to the user                    | ObjectId   |
+| ipAddress    | IP address of the session                | String     |
+| userAgent    | Browser/client user agent                | String     |
+| isActive     | Whether session is currently active      | Boolean    |
+| expiresAt    | Session expiration timestamp             | Date       |
+| createdAt    | Session creation timestamp               | Date       |
+| lastActivity | Last activity timestamp                  | Date       |
+
+### Mongoose Schema
+
+```js
+import mongoose from 'mongoose';
+
+const sessionSchema = new mongoose.Schema({
+  sessionId: { type: String, required: true, unique: true },
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  ipAddress: { type: String },
+  userAgent: { type: String },
+  isActive: { type: Boolean, default: true },
+  expiresAt: { type: Date, required: true },
+  createdAt: { type: Date, default: Date.now },
+  lastActivity: { type: Date, default: Date.now }
+});
+
+// TTL index for automatic session cleanup
+sessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+sessionSchema.index({ sessionId: 1 }, { unique: true });
+sessionSchema.index({ userId: 1 });
+sessionSchema.index({ isActive: 1 });
+
+export default mongoose.model('Session', sessionSchema);
+```
+
+## 📊 Analytics Collection
+
+Used for tracking user activity and document analytics.
+
+### Fields
+
+| Field Name   | Description                              | Type       |
+|--------------|------------------------------------------|------------|
+| _id          | Unique analytics entry ID                | ObjectId   |
+| userId       | Reference to the user (if logged in)     | ObjectId   |
+| documentId   | Reference to the document (if applicable) | ObjectId  |
+| action       | Action type (view, edit, create, etc.)   | String     |
+| metadata     | Additional context data                  | Object     |
+| ipAddress    | User's IP address                        | String     |
+| userAgent    | Browser/client user agent                | String     |
+| timestamp    | When the action occurred                 | Date       |
+
+### Mongoose Schema
+
+```js
+import mongoose from 'mongoose';
+
+const analyticsSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document' },
+  action: { 
+    type: String, 
+    enum: ['view', 'edit', 'create', 'delete', 'share', 'favorite', 'unfavorite', 'comment'],
+    required: true 
+  },
+  metadata: { type: mongoose.Schema.Types.Mixed },
+  ipAddress: { type: String },
+  userAgent: { type: String },
+  timestamp: { type: Date, default: Date.now }
+});
+
+// Indexes for analytics queries
+analyticsSchema.index({ timestamp: -1 });
+analyticsSchema.index({ action: 1, timestamp: -1 });
+analyticsSchema.index({ userId: 1, timestamp: -1 });
+analyticsSchema.index({ documentId: 1, timestamp: -1 });
+
+// TTL index to automatically delete old analytics data (90 days)
+analyticsSchema.index({ timestamp: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 });
+
+export default mongoose.model('Analytics', analyticsSchema);
+```
+
+---
+
+## 🔧 Schema Utilities
+
+### Common Query Patterns
+
+#### Find Documents with User Information
+```js
+const documentsWithUsers = await Document
+  .find({ isPublished: true })
+  .populate('userId', 'displayName email')
+  .select('title description tags createdAt')
+  .sort({ createdAt: -1 })
+  .limit(10);
+```
+
+#### Get Document with Full Version History
+```js
+const documentWithHistory = await Document
+  .findById(documentId)
+  .populate({
+    path: 'versionHistory',
+    select: 'createdAt createdBy reason wordCount',
+    populate: { path: 'createdBy', select: 'displayName' },
+    options: { sort: { createdAt: -1 }, limit: 5 }
+  });
+```
+
+#### Full-Text Search Across Documents
+```js
+const searchResults = await Document
+  .find({ $text: { $search: searchQuery } })
+  .select('title description tags score')
+  .sort({ score: { $meta: 'textScore' }, updatedAt: -1 });
+```
+
+### Performance Considerations
+
+1. **Use Indexes**: All schemas include appropriate indexes for common query patterns
+2. **Limit Population**: Only populate fields you need
+3. **Use Lean Queries**: Add `.lean()` for read-only operations
+4. **Implement Pagination**: Use `skip()` and `limit()` for large datasets
+5. **TTL Indexes**: Automatic cleanup for logs, sessions, and analytics
+
+### Data Validation
+
+All schemas include:
+- Required field validation
+- Enum constraints for limited-value fields
+- Unique indexes where appropriate
+- Pre-save hooks for data processing
+- Virtual fields for computed values
+
+### Migration Scripts
+
+When updating schemas, create migration scripts:
+
+```js
+// Example migration script
+import mongoose from 'mongoose';
+import Document from './models/Document.js';
+
+async function addPublishedFields() {
+  await Document.updateMany(
+    { isPublished: { $exists: false } },
+    { 
+      $set: { 
+        isPublished: false,
+        viewCount: 0 
+      } 
+    }
+  );
+  console.log('Migration completed: Added published fields');
+}
 ```
