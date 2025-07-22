@@ -72,7 +72,7 @@ const versionSchema = new mongoose.Schema({
   reason: { type: String },
   createdAt: { type: Date, default: Date.now }
 });
-
+```
 ## 🗂 Category Collection
 
 ### Fields
@@ -100,7 +100,7 @@ const categorySchema = new mongoose.Schema({
   path: [{ type: String }],
   depth: { type: Number, default: 0 }
 });
-
+```
 ## 💬 Comment Collection
 
 ### Fields
@@ -128,7 +128,7 @@ const commentSchema = new mongoose.Schema({
   location: { type: String },
   createdAt: { type: Date, default: Date.now }
 });
-
+```
 ## 📎 Attachment Collection
 
 ### Fields
@@ -160,7 +160,7 @@ const attachmentSchema = new mongoose.Schema({
   size: { type: Number },
   createdAt: { type: Date, default: Date.now }
 });
-
+```
 ## 👤 User Collection
 
 ### Fields
@@ -190,7 +190,7 @@ const userSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
   lastLogin: { type: Date }
 });
-
+```
 ## 📋 Log Collection
 
 ### Fields
@@ -218,7 +218,7 @@ const logSchema = new mongoose.Schema({
   meta: { type: mongoose.Schema.Types.Mixed },
   timestamp: { type: Date, default: Date.now }
 });
-
+```
 ## 🧠 AI Suggestion Collection
 
 ### Fields
