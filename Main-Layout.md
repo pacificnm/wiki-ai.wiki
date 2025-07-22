@@ -1,3 +1,5 @@
+# 📁 MainLayout.jsx
+```javascript
 import React from 'react';
 import PropTypes from 'prop-types';
 import {
@@ -113,3 +115,4 @@ export default function MainLayout({ children }) {
 MainLayout.propTypes = {
   children: PropTypes.node
 };
+```
