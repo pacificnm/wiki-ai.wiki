@@ -30,6 +30,7 @@ This is the planned folder structure for the AI Wiki Markup App project, organiz
 │ ├── /controllers # Business logic for routes
 │ ├── /middleware # Auth, logging, and validation middleware
 │ ├── /services # External services (OpenAI, Firebase, etc.)
+│ ├── /config # Configuration files (Firebase, etc.)
 │ ├── /utils # Logger, formatters, etc.
 │ └── index.js # App entry point
 │

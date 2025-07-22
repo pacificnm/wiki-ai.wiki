@@ -6,7 +6,8 @@ CLIENT_URL=http://localhost:3000
 ```
 # 🗄️ MongoDB
 ```bash
-MONGODB_URI=mongodb://localhost:27017/yourDatabaseName
+MONGO_URI=mongodb://localhost:27017/knowledgebase
+MONGO_DB_NAME=knowledgebase
 ```
 # 🔐 JWT
 ```bash
@@ -23,9 +24,9 @@ OPENAI_MODEL=gpt-4  # or gpt-3.5-turbo
 # 🔥 Firebase Admin
 ```bash
 FIREBASE_PROJECT_ID=your-firebase-project-id
-FIREBASE_CLIENT_EMAIL=your-firebase-adminsdk-email
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@your-project.iam.gserviceaccount.com
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nYOUR\nPRIVATE\nKEY\n-----END PRIVATE KEY-----\n"
-FIREBASE_DATABASE_URL=https://your-project-id.firebaseio.com
+FIREBASE_DATABASE_URL=https://your-project-id-default-rtdb.firebaseio.com
 FIREBASE_STORAGE_BUCKET=your-project-id.appspot.com
 ```
 # 📧 Email / SMTP (optional)

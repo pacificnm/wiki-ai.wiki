@@ -36,7 +36,7 @@ Client / Frontend
 
 ```js
 // models/Document.js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const documentSchema = new mongoose.Schema({
   title: String,
@@ -48,7 +48,7 @@ const documentSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now },
 });
 
-module.exports = mongoose.model('Document', documentSchema);
+export default mongoose.model('Document', documentSchema);
 ```
 
 ---
@@ -57,20 +57,15 @@ module.exports = mongoose.model('Document', documentSchema);
 
 ```js
 // services/documentService.js
-const Document = require('../models/Document');
+import Document from '../models/Document.js';
 
-async function createDocument(data) {
+export async function createDocument(data) {
   return await Document.create(data);
 }
 
-async function getDocumentById(id) {
+export async function getDocumentById(id) {
   return await Document.findById(id).populate('tags categories');
 }
-
-module.exports = {
-  createDocument,
-  getDocumentById,
-};
 ```
 
 ---
@@ -79,23 +74,18 @@ module.exports = {
 
 ```js
 // controllers/documentController.js
-const documentService = require('../services/documentService');
+import * as documentService from '../services/documentService.js';
 
-async function getDocument(req, res) {
+export async function getDocument(req, res) {
   const doc = await documentService.getDocumentById(req.params.id);
   if (!doc) return res.status(404).json({ error: 'Not found' });
   res.json(doc);
 }
 
-async function createDocument(req, res) {
+export async function createDocument(req, res) {
   const doc = await documentService.createDocument(req.body);
   res.status(201).json(doc);
 }
-
-module.exports = {
-  getDocument,
-  createDocument,
-};
 ```
 
 ---
@@ -104,30 +94,32 @@ module.exports = {
 
 ```js
 // routes/documentRoutes.js
-const express = require('express');
+import express from 'express';
+import * as documentController from '../controllers/documentController.js';
+
 const router = express.Router();
-const documentController = require('../controllers/documentController');
 
 router.get('/:id', documentController.getDocument);
 router.post('/', documentController.createDocument);
 
-module.exports = router;
+export default router;
 ```
 
 ---
 
-## 🛠 Example Usage in `app.js`
+## 🛠 Example Usage in `server/index.js`
 
 ```js
-const express = require('express');
+import express from 'express';
+import documentRoutes from './routes/documentRoutes.js';
+
 const app = express();
-const documentRoutes = require('./routes/documentRoutes');
 
 app.use(express.json());
 app.use('/api/documents', documentRoutes);
 
-app.listen(3000, () => {
-  console.log('Server running on port 3000');
+app.listen(5000, () => {
+  console.log('Server running on port 5000');
 });
 ```
 

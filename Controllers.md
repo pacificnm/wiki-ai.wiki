@@ -15,12 +15,12 @@ controllers/
 
 ## 📄 controllers/documentController.js
 ```javascript
-const Document = require('../models/Document');
-const Version = require('../models/Version');
-const { documentSchema } = require('../validators/documentValidator');
+import Document from '../models/Document.js';
+import Version from '../models/Version.js';
+import { documentSchema } from '../validators/documentValidator.js';
 
 // Create a new document
-async function createDocument(req, res) {
+export async function createDocument(req, res) {
   try {
     const validated = documentSchema.parse(req.body);
 
@@ -36,7 +36,7 @@ async function createDocument(req, res) {
 }
 
 // Get a single document
-async function getDocument(req, res) {
+export async function getDocument(req, res) {
   try {
     const doc = await Document.findById(req.params.id).populate('tags categories');
     if (!doc) return res.status(404).json({ message: 'Document not found' });
@@ -48,7 +48,7 @@ async function getDocument(req, res) {
 }
 
 // Update a document
-async function updateDocument(req, res) {
+export async function updateDocument(req, res) {
   try {
     const validated = documentSchema.partial().parse(req.body);
 
@@ -65,7 +65,7 @@ async function updateDocument(req, res) {
 }
 
 // Delete a document
-async function deleteDocument(req, res) {
+export async function deleteDocument(req, res) {
   try {
     await Document.findByIdAndDelete(req.params.id);
     res.json({ message: 'Document deleted' });
@@ -73,21 +73,14 @@ async function deleteDocument(req, res) {
     res.status(500).json({ error: err.message });
   }
 }
-
-module.exports = {
-  createDocument,
-  getDocument,
-  updateDocument,
-  deleteDocument,
-};
 ```
 
 ### 📄 controllers/versionController.js
 ```javascript
-const Version = require('../models/Version');
+import Version from '../models/Version.js';
 
 // List all versions of a document
-async function listVersions(req, res) {
+export async function listVersions(req, res) {
   try {
     const versions = await Version.find({ documentId: req.params.docId });
     res.json(versions);
@@ -97,7 +90,7 @@ async function listVersions(req, res) {
 }
 
 // Restore a specific version
-async function restoreVersion(req, res) {
+export async function restoreVersion(req, res) {
   try {
     const version = await Version.findById(req.params.versionId);
     if (!version) return res.status(404).json({ message: 'Version not found' });

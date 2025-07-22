@@ -1,6 +1,44 @@
 # 🧠 Project Wiki
+## 📚 Documentation## 📚 Documentation Index
 
-Welcome to the project documentation. This wiki serves as a reference for developers working on the codebase, providing architectural insights, module descriptions, and component breakdowns.
+- [🏠 Home](./Home)
+- [🏗️ Application Architecture Overview](./Application-Architecture-Overview)
+- [🧑‍💻 Clients](./Clients)
+- [🧭 Controllers](./Controllers)
+- [🌍 Environment Variables](./Env)
+- [🔥 Firebase Configuration](./Firebase)
+- [🚀 Firebase Setup Guide](./Firebase-Setup)
+- [🗂️ Folder Structure](./Folder-Structure)
+- [📖 JSDoc Requirements](./JSDoc)
+- [📦 Libraries](./Libraries)
+- [📝 Logger](./Logger)
+- [🎛️ Main Layout](./Main-Layout)
+- [🧱 Middleware](./Middleware)
+- [🧬 Models](./Models)
+- [🍃 MongoDB Schemas](./MongoDB-Schemas)
+- [📦 Package.json](./Package.json)
+- [📄 Page Layout](./Page-Layout)
+- [🔐 Permissions](./Permissions)
+- [🚦 Routes](./Routes)
+- [🛠️ Services](./Services)./Home)
+- [🏗️ Application Architecture Overview](./Application-Architecture-Overview)
+- [🧑‍💻 Clients](./Clients)
+- [🧭 Controllers](./Controllers)
+- [🌍 Environment Variables](./Env)
+- [🔥 Firebase Configuration](./Firebase)
+- [🗂️ Folder Structure](./Folder-Structure)
+- [📖 JSDoc Requirements](./JSDoc)
+- [📦 Libraries](./Libraries)
+- [📝 Logger](./Logger)
+- [🎛️ Main Layout](./Main-Layout)
+- [🧱 Middleware](./Middleware)
+- [🧬 Models](./Models)
+- [🍃 MongoDB Schemas](./MongoDB-Schemas)
+- [📦 Package.json](./Package.json)
+- [📄 Page Layout](./Page-Layout)
+- [🔐 Permissions](./Permissions)
+- [🚦 Routes](./Routes)
+- [🛠️ Services](./Services)ect documentation. This wiki serves as a reference for developers working on the codebase, providing architectural insights, module descriptions, and component breakdowns.
 
 ---
 
@@ -22,12 +60,16 @@ This application is structured following a modular architecture built on:
 - [🏗️ Application Architecture Overview](./Application-Architecture-Overview)
 - [🧑‍💻 Clients](./Clients)
 - [🧭 Controllers](./Controllers)
+- [🌍 Environment Variables](./Env)
 - [🗂️ Folder Structure](./Folder-Structure)
-- [📦 Libraries](./Libraries)
+- [� JSDoc Requirements](./JSDoc)
+- [�📦 Libraries](./Libraries)
+- [📝 Logger](./Logger)
 - [🎛️ Main Layout](./Main-Layout)
 - [🧱 Middleware](./Middleware)
 - [🧬 Models](./Models)
 - [🍃 MongoDB Schemas](./MongoDB-Schemas)
+- [📦 Package.json](./Package.json)
 - [📄 Page Layout](./Page-Layout)
 - [🔐 Permissions](./Permissions)
 - [🚦 Routes](./Routes)
@@ -41,8 +83,9 @@ To get started with development:
 
 1. Clone the repository
 2. Install dependencies with `npm install`
-3. Copy `.env.example` to `.env` and configure
-4. Run locally: `npm run dev`
+3. Set up Firebase (see [Firebase Setup Guide](./Firebase-Setup))
+4. Copy `.env.example` to `.env` and configure environment variables
+5. Run locally: `npm run dev`
 
 Refer to each section above for deeper documentation.
 

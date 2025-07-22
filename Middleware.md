@@ -3,7 +3,7 @@
 /**
  * Middleware to restrict access to admins only.
  */
-function requireAdmin(req, res, next) {
+export function requireAdmin(req, res, next) {
   if (req.user?.role === 'admin') {
     return next();
   }
@@ -13,7 +13,7 @@ function requireAdmin(req, res, next) {
 /**
  * Middleware to restrict access to authenticated users.
  */
-function requireUser(req, res, next) {
+export function requireUser(req, res, next) {
   if (req.user) {
     return next();
   }
@@ -25,7 +25,7 @@ function requireUser(req, res, next) {
  * 
  * @param {function} getResourceOwnerId - Async function to fetch the resource's ownerId.
  */
-function requireOwnerOrAdmin(getResourceOwnerId) {
+export function requireOwnerOrAdmin(getResourceOwnerId) {
   return async (req, res, next) => {
     try {
       const ownerId = await getResourceOwnerId(req);
@@ -41,18 +41,12 @@ function requireOwnerOrAdmin(getResourceOwnerId) {
     }
   };
 }
-
-module.exports = {
-  requireAdmin,
-  requireUser,
-  requireOwnerOrAdmin,
-};
 ```
 
 ## 🔧 Usage Example
 ```javascript
-const { requireUser, requireOwnerOrAdmin } = require('../middleware/roleMiddleware');
-const Document = require('../models/Document');
+import { requireUser, requireOwnerOrAdmin } from '../middleware/roleMiddleware.js';
+import Document from '../models/Document.js';
 
 router.put(
   '/:id',

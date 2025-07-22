@@ -28,7 +28,7 @@ This page defines the MongoDB document structures for each core collection in th
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const documentSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -45,6 +45,8 @@ const documentSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 });
+
+export default mongoose.model('Document', documentSchema);
 ```
 
 ## 🧾 Version Collection
@@ -63,7 +65,7 @@ const documentSchema = new mongoose.Schema({
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const versionSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -72,6 +74,8 @@ const versionSchema = new mongoose.Schema({
   reason: { type: String },
   createdAt: { type: Date, default: Date.now }
 });
+
+export default mongoose.model('Version', versionSchema);
 ```
 ## 🗂 Category Collection
 
@@ -90,7 +94,7 @@ const versionSchema = new mongoose.Schema({
 ### Mongoose Schema
 
 ```js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const categorySchema = new mongoose.Schema({
   name: { type: String, required: true },

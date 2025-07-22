@@ -1,17 +1,18 @@
 ## 📁 routes/index.js
 ```javascript
-const express = require('express');
-const router = express.Router();
+import express from 'express';
 
-const documents = require('./documents');
-const versions = require('./versions');
-const comments = require('./comments');
-const categories = require('./categories');
-const tags = require('./tags');
-const attachments = require('./attachments');
-const access = require('./accessControl');
-const favorites = require('./favorites');
-const users = require('./users');
+import documents from './documents.js';
+import versions from './versions.js';
+import comments from './comments.js';
+import categories from './categories.js';
+import tags from './tags.js';
+import attachments from './attachments.js';
+import access from './accessControl.js';
+import favorites from './favorites.js';
+import users from './users.js';
+
+const router = express.Router();
 
 router.use('/documents', documents);
 router.use('/versions', versions);
@@ -23,14 +24,15 @@ router.use('/access', access);
 router.use('/favorites', favorites);
 router.use('/users', users);
 
-module.exports = router;
+export default router;
 ```
 
 ## 📁 routes/documents.js
 ```javascript
-const express = require('express');
+import express from 'express';
+import * as documentController from '../controllers/documentController.js';
+
 const router = express.Router();
-const documentController = require('../controllers/documentController');
 
 router.post('/', documentController.createDocument);
 router.get('/', documentController.listDocuments);
@@ -38,5 +40,5 @@ router.get('/:id', documentController.getDocument);
 router.put('/:id', documentController.updateDocument);
 router.delete('/:id', documentController.deleteDocument);
 
-module.exports = router;
+export default router;
 ```

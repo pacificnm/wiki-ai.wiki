@@ -1,19 +1,21 @@
 # 📦 package.json (copy/paste)
 ```javascript
 {
-  "name": "Wiki AI",
+  "name": "wiki-ai",
   "version": "1.0.0",
   "private": true,
   "description": "Fullstack app using React, MUI, Express, MongoDB",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "start": "node backend/server.js",
+    "start": "node server/index.js",
     "stop": "kill-port 3000 5000",
     "build": "cd client && npm run build",
     "lint": "eslint . --ext .js,.jsx",
     "format": "prettier --write .",
-    "server": "nodemon backend/server.js",
-    "client": "cd client && npm start"
+    "server": "nodemon server/index.js",
+    "client": "cd client && npm start",
+    "test:firebase": "node scripts/test-firebase.js",
+    "make:admin": "node scripts/make-admin.js"
   },
   "dependencies": {
     "axios": "^1.6.0",
@@ -21,8 +23,12 @@
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
-    "jsonwebtoken": "^9.0.1",
-    "mongoose": "^7.5.0"
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "mongoose": "^7.5.0",
+    "firebase-admin": "^11.0.0",
+    "winston": "^3.8.0",
+    "jsonwebtoken": "^9.0.1"
   },
   "devDependencies": {
     "concurrently": "^8.2.0",

@@ -5,7 +5,7 @@ Be sure to initialize Mongoose and connect to your DB in server/index.js
 
 ### 📄 Document Model (document.model.js)
 ```javascript
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const documentSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -23,12 +23,12 @@ const documentSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('Document', documentSchema);
+export default mongoose.model('Document', documentSchema);
 ```
 
 ### 🧾 Version Model (version.model.js)
 ```javascript
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const versionSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -38,11 +38,11 @@ const versionSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('Version', versionSchema);
+export default mongoose.model('Version', versionSchema);
 ```
 ### 🗂 Category Model (category.model.js)
 ```javascript
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const categorySchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -53,12 +53,12 @@ const categorySchema = new mongoose.Schema({
   depth: { type: Number, default: 0 }
 });
 
-module.exports = mongoose.model('Category', categorySchema);
+export default mongoose.model('Category', categorySchema);
 ```
 
 ### 💬 Comment Model (comment.model.js)
 ```javascript
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const commentSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -69,12 +69,12 @@ const commentSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('Comment', commentSchema);
+export default mongoose.model('Comment', commentSchema);
 ```
 
 ### 📎 Attachment Model (attachment.model.js)
 ```javascript
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const attachmentSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
@@ -87,12 +87,12 @@ const attachmentSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('Attachment', attachmentSchema);
+export default mongoose.model('Attachment', attachmentSchema);
 ```
 
 ### 👤 User Model (user.model.js)
 ```javascript
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
   firebaseUid: { type: String, required: true, unique: true },

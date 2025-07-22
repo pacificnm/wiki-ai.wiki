@@ -13,14 +13,14 @@ services/
 
 ### 📄 services/documentService.js
 ```javascript
-const Document = require('../models/Document');
+import Document from '../models/Document.js';
 
 /**
  * Create a new document
  * @param {Object} data - Document data
  * @returns {Promise<Document>}
  */
-async function createDocument(data) {
+export async function createDocument(data) {
   return await Document.create(data);
 }
 
@@ -29,7 +29,7 @@ async function createDocument(data) {
  * @param {string} id
  * @returns {Promise<Document|null>}
  */
-async function getDocumentById(id) {
+export async function getDocumentById(id) {
   return await Document.findById(id).populate('tags categories');
 }
 
@@ -39,7 +39,7 @@ async function getDocumentById(id) {
  * @param {Object} updates
  * @returns {Promise<Document|null>}
  */
-async function updateDocument(id, updates) {
+export async function updateDocument(id, updates) {
   return await Document.findByIdAndUpdate(id, updates, { new: true });
 }
 
@@ -48,27 +48,20 @@ async function updateDocument(id, updates) {
  * @param {string} id
  * @returns {Promise<void>}
  */
-async function deleteDocument(id) {
+export async function deleteDocument(id) {
   await Document.findByIdAndDelete(id);
 }
-
-module.exports = {
-  createDocument,
-  getDocumentById,
-  updateDocument,
-  deleteDocument,
-};
 ```
 ### 📄 services/versionService.js
 ```javascript
-const Version = require('../models/Version');
+import Version from '../models/Version.js';
 
 /**
  * Get all versions for a document
  * @param {string} documentId
  * @returns {Promise<Version[]>}
  */
-async function getVersionsByDocument(documentId) {
+export async function getVersionsByDocument(documentId) {
   return await Version.find({ documentId }).sort({ createdAt: -1 });
 }
 
@@ -77,7 +70,7 @@ async function getVersionsByDocument(documentId) {
  * @param {string} versionId
  * @returns {Promise<Version|null>}
  */
-async function getVersionById(versionId) {
+export async function getVersionById(versionId) {
   return await Version.findById(versionId);
 }
 
@@ -86,15 +79,9 @@ async function getVersionById(versionId) {
  * @param {Object} data
  * @returns {Promise<Version>}
  */
-async function createVersion(data) {
+export async function createVersion(data) {
   return await Version.create(data);
 }
-
-module.exports = {
-  getVersionsByDocument,
-  getVersionById,
-  createVersion,
-};
 ```
 ### 📄 services/tagService.js
 ```javascript
