@@ -45,6 +45,7 @@ const documentSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 });
+```
 
 ## 🧾 Version Collection
 
