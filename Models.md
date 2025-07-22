@@ -3,7 +3,7 @@ Each model should be saved in its own file in /server/models/
 Example: document.model.js, user.model.js, etc.
 Be sure to initialize Mongoose and connect to your DB in server/index.js
 
-###📄 Document Model (document.model.js)
+### 📄 Document Model (document.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -26,7 +26,7 @@ const documentSchema = new mongoose.Schema({
 module.exports = mongoose.model('Document', documentSchema);
 ```
 
-###🧾 Version Model (version.model.js)
+### 🧾 Version Model (version.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -40,7 +40,7 @@ const versionSchema = new mongoose.Schema({
 
 module.exports = mongoose.model('Version', versionSchema);
 ```
-###🗂 Category Model (category.model.js)
+### 🗂 Category Model (category.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -56,7 +56,7 @@ const categorySchema = new mongoose.Schema({
 module.exports = mongoose.model('Category', categorySchema);
 ```
 
-###💬 Comment Model (comment.model.js)
+### 💬 Comment Model (comment.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -72,7 +72,7 @@ const commentSchema = new mongoose.Schema({
 module.exports = mongoose.model('Comment', commentSchema);
 ```
 
-###📎 Attachment Model (attachment.model.js)
+### 📎 Attachment Model (attachment.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -90,7 +90,7 @@ const attachmentSchema = new mongoose.Schema({
 module.exports = mongoose.model('Attachment', attachmentSchema);
 ```
 
-###👤 User Model (user.model.js)
+### 👤 User Model (user.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -107,7 +107,7 @@ const userSchema = new mongoose.Schema({
 module.exports = mongoose.model('User', userSchema);
 ```
 
-###📋 Log Model (log.model.js)
+### 📋 Log Model (log.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -123,7 +123,7 @@ const logSchema = new mongoose.Schema({
 module.exports = mongoose.model('Log', logSchema);
 ```
 
-###🧠 AI Suggestion Model (aiSuggestion.model.js)
+### 🧠 AI Suggestion Model (aiSuggestion.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -141,7 +141,7 @@ const aiSuggestionSchema = new mongoose.Schema({
 module.exports = mongoose.model('AiSuggestion', aiSuggestionSchema);
 ```
 
-###✅ Audit Log Model (auditLog.model.js)
+### ✅ Audit Log Model (auditLog.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -157,7 +157,7 @@ const auditLogSchema = new mongoose.Schema({
 module.exports = mongoose.model('AuditLog', auditLogSchema);
 ```
 
-###🧑‍🤝‍🧑 Access Control Model (accessControl.model.js)
+### 🧑‍🤝‍🧑 Access Control Model (accessControl.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
@@ -171,7 +171,7 @@ const accessControlSchema = new mongoose.Schema({
 
 module.exports = mongoose.model('AccessControl', accessControlSchema);
 ```
-###⭐ Favorite Model (favorite.model.js)
+### ⭐ Favorite Model (favorite.model.js)
 ```javascript
 const mongoose = require('mongoose');
 
