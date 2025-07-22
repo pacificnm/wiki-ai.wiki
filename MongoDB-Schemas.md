@@ -219,6 +219,7 @@ const logSchema = new mongoose.Schema({
   timestamp: { type: Date, default: Date.now }
 });
 ```
+
 ## 🧠 AI Suggestion Collection
 
 ### Fields
@@ -250,7 +251,7 @@ const aiSuggestionSchema = new mongoose.Schema({
   createdBy: { type: String, enum: ['system', 'user'], default: 'system' },
   createdAt: { type: Date, default: Date.now }
 });
-
+```
 ## 🧑‍🤝‍🧑 Access Control Collection
 
 Used to manage shared document access between users. Each entry defines the level of permission a specific user has on a specific document.
@@ -278,7 +279,7 @@ const accessControlSchema = new mongoose.Schema({
   grantedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   createdAt: { type: Date, default: Date.now }
 });
-
+```
 ## ⭐ Favorite Collection
 
 Tracks documents that users have marked as favorites for quick access or bookmarking.
@@ -302,4 +303,4 @@ const favoriteSchema = new mongoose.Schema({
   documentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Document', required: true },
   createdAt: { type: Date, default: Date.now }
 });
-
+```
